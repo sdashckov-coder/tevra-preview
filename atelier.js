@@ -233,22 +233,24 @@ const groups={
 };
 function addPreviews(step,titles){
   const link=$('[data-doc]',step), images=groups[link.dataset.doc];
-  titles.forEach((title,i)=>{
-    const {src,label}=images[i];
+  const collapsed=$('.check-strip',step), expanded=$('.check-preview',step);
+  const collapsedCount=3;
+  images.forEach(({src,label},i)=>{
+    const title=titles[i]??label;
     const name=title.replace('\u00ad','');
     const item=button(label.startsWith(name)?label:name+'. '+label,()=>openGallery(images,i),'check-item');
     const image=new Image();
     image.alt='';image.loading='lazy';image.decoding='async';image.src=src;
-    $('.check-strip',step).append(image.cloneNode());
+    if(i<collapsedCount)collapsed.append(image.cloneNode());
     const shot=document.createElement('span');
     shot.className='photo';shot.append(image);
     item.append(shot,title);
-    $('.check-preview',step).append(item);
+    expanded.append(item);
   });
   $('span',link).textContent+=' · '+images.length;
 }
-addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция']);
-addPreviews($('#quality'),['Угломер','Правило','Боковой свет']);
+addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция','Коллектор в нише','Постирочная','Защита оборудования']);
+addPreviews($('#quality'),['Угломер','Правило','Боковой свет','Плоскость обшивки','Рёбра короба','Скрытый плинтус','Облицовка выступа','Угол плитки','Защита двери снаружи','Защита двери изнутри','Укрывка пола и окон','Откос под лампой','Контурная подсветка','Фреска']);
 function showPhotoStep(){
   const step=$$('.photo-step').find(el=>location.hash==='#'+el.id);
   if(!step)return;
