@@ -284,9 +284,16 @@ dialog[open]:not(#viewer),.in{animation:show .38s var(--timing) both}
 .mobile-bar{background:#695141}.mobile-bar.finish{background:#876446}.mobile-bar.prep{background:#835939}.mobile-bar.eng{background:#506465}.mobile-bar.other{background:#978f7d}
 /* Mobile navigation */
 #menu{margin:0;max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;color:var(--paper);background:#221d19;overflow:auto;padding:0 var(--gutter) max(1.45rem,env(safe-area-inset-bottom))}
-dialog#menu[open]{display:flex;flex-direction:column;animation:menu-enter .34s cubic-bezier(.22,.7,.25,1) both}
-#menu[open]::backdrop{animation:menu-backdrop-in .3s ease-out both}
-@keyframes menu-enter{from{opacity:0;transform:translateX(1rem)}to{opacity:1;transform:translateX(0)}}
+dialog#menu[open]{display:flex;flex-direction:column;animation:menu-enter .44s cubic-bezier(.22,.7,.25,1) both}
+#menu[open]::backdrop{animation:menu-backdrop-in .39s ease-out both}
+#menu[open] nav a,#menu[open] > .pill{animation:menu-item-in .32s cubic-bezier(.22,.7,.25,1) both;animation-delay:calc(76ms + var(--menu-step,0) * 47ms)}
+#menu nav a:nth-child(2){--menu-step:1}
+#menu nav a:nth-child(3){--menu-step:2}
+#menu nav a:nth-child(4){--menu-step:3}
+#menu nav a:nth-child(5){--menu-step:4}
+#menu > .pill{--menu-step:5}
+@keyframes menu-enter{from{opacity:0;transform:translateY(.65rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes menu-item-in{from{opacity:0;transform:translateY(.7rem)}to{opacity:1;transform:translateY(0)}}
 @keyframes menu-backdrop-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#menu[open]::backdrop{animation:none}}
 #menu :focus-visible{outline-color:var(--paper)}
