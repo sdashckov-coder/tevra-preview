@@ -1,4 +1,4 @@
-import {openGallery} from './viewer.js?v=11';
+import {openGallery} from './viewer.js?v=23';
 import {estimateBreakdown} from './calculator-model.js';
 import {makeSheet} from './estimate.js?v=5';
 
@@ -233,13 +233,13 @@ const groups={
 };
 function addPreviews(step,titles){
   const link=$('[data-doc]',step), images=groups[link.dataset.doc];
-  images.forEach(({src,label},i)=>{
-    const title=titles[i]??label;
+  titles.forEach((title,i)=>{
+    const {src,label}=images[i];
     const name=title.replace('\u00ad','');
     const item=button(label.startsWith(name)?label:name+'. '+label,()=>openGallery(images,i),'check-item');
     const image=new Image();
     image.alt='';image.loading='lazy';image.decoding='async';image.src=src;
-    if(i<titles.length)$('.check-strip',step).append(image.cloneNode());
+    $('.check-strip',step).append(image.cloneNode());
     const shot=document.createElement('span');
     shot.className='photo';shot.append(image);
     item.append(shot,title);
@@ -247,8 +247,8 @@ function addPreviews(step,titles){
   });
   $('span',link).textContent+=' · '+images.length;
 }
-addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция','Коллектор в нише','Постирочная','Защита оборудования']);
-addPreviews($('#quality'),['Угломер','Правило','Боковой свет','Плоскость обшивки','Рёбра короба','Скрытый плинтус','Облицовка выступа','Угол плитки','Защита двери снаружи','Защита двери изнутри','Укрывка пола и окон','Откос под лампой','Контурная подсветка','Фреска']);
+addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция']);
+addPreviews($('#quality'),['Угломер','Правило','Боковой свет']);
 function showPhotoStep(){
   const step=$$('.photo-step').find(el=>location.hash==='#'+el.id);
   if(!step)return;

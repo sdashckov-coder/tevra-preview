@@ -50,7 +50,15 @@ let links = [], zoom = 1, maxZoom = 3, selected = 0, trigger, start, pinch, last
     view.classList.toggle('is-zoomed',zoom>1.015);
     fit(zoom===1 ? undefined : anchor);
   }
-function display(index){
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let requestId=0, targetIndex=0, incomingAnimation, outgoingFrame;
+function clearTransition(){
+  incomingAnimation?.cancel();
+  incomingAnimation=undefined;
+  outgoingFrame?.remove();
+  outgoingFrame=undefined;
+}
+function display(index,smoothStrip=false){
   selected = (index + links.length) % links.length;
   const data = links[selected];
   img.alt = heading.textContent = data.label;
@@ -62,9 +70,48 @@ function display(index){
   fit();
   for(const [i,thumb] of [...strip.children].entries()) thumb.setAttribute('aria-pressed',String(i===selected));
   const thumb=strip.children[selected];
-  strip.scrollLeft = thumb.offsetLeft-strip.offsetLeft - (strip.clientWidth-thumb.clientWidth)/2;
+  const left=strip.scrollLeft+thumb.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-thumb.clientWidth)/2;
+  if(smoothStrip)strip.scrollTo({left,behavior:'smooth'});else strip.scrollLeft=left;
 }
+async function goTo(index,direction){
+  if(!viewer.open||links.length<2)return;
+  const length=links.length;
+  const next=(index%length+length)%length;
+  targetIndex=next;
+  const id=++requestId;
+  if(next===selected)return;
+  if(reducedMotion.matches){clearTransition();display(next);return}
+  const candidate=new Image();
+  candidate.src=links[next].src;
+  try { await candidate.decode() } catch {}
+  if(id!==requestId||!viewer.open)return;
+  const dir=direction??(next>selected?1:-1);
+  clearTransition();
+  if(img.naturalWidth&&zoom===1){
+    outgoingFrame=img.cloneNode();
+    outgoingFrame.alt='';
+    outgoingFrame.setAttribute('aria-hidden','true');
+    outgoingFrame.classList.add('outgoing');
+    // Keep the old image beneath the incoming one during the overlap.
+    canvas.prepend(outgoingFrame);
+    const oldFrame=outgoingFrame;
+    oldFrame.animate([
+      {opacity:1,transform:'translateX(0)'},
+      {opacity:0,transform:`translateX(${-dir*16}px)`}
+    ],{duration:320,easing:'ease-in-out'}).onfinish=()=>{
+      oldFrame.remove();
+      if(outgoingFrame===oldFrame)outgoingFrame=undefined;
+    };
+  }
+  display(next,true);
+  incomingAnimation=img.animate([
+    {opacity:0,transform:`translateX(${dir*24}px)`},
+    {opacity:1,transform:'translateX(0)'}
+  ],{duration:340,easing:'cubic-bezier(.22,.7,.25,1)'});
+}
+function stepBy(dir){void goTo(targetIndex+dir,dir)}
 export function openGallery(items,index=0) {
+  requestId++;clearTransition();
   links=items;
   trigger=document.activeElement;
   strip.replaceChildren();
@@ -73,16 +120,16 @@ export function openGallery(items,index=0) {
     b.setAttribute('aria-label',v.label);
     const t=new Image();
     t.alt='';t.src=v.src;t.loading='lazy';
-    b.append(t);b.addEventListener('click',()=>display(i));strip.append(b);
+    b.append(t);b.addEventListener('click',()=>void goTo(i));strip.append(b);
   });
   viewer.showModal();
-  display(index);
+  display(index);targetIndex=selected;
   close.focus({preventScroll:true});
 }
 img.addEventListener('load',()=>fit());
 smaller.addEventListener('click',()=>changeZoom(zoom/1.65));
 larger.addEventListener('click',()=>changeZoom(zoom*1.65));
-viewer.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
+viewer.addEventListener('close',()=>{requestId++;clearTransition();trigger?.focus({preventScroll:true})});
 let drag;
 view.addEventListener('pointerdown', e=>{
   if(e.pointerType!=='mouse'||zoom<=1)return;
@@ -94,8 +141,8 @@ view.addEventListener('pointermove',e=>{
   view.scrollLeft=drag.l+drag.x-e.clientX;view.scrollTop=drag.t+drag.y-e.clientY;
 });
 view.addEventListener('lostpointercapture',()=>{drag=undefined});
-  viewer.querySelector('[data-photo-prev]').addEventListener('click',() => display(selected - 1));
-  viewer.querySelector('[data-photo-next]').addEventListener('click',() => display(selected + 1));
+  viewer.querySelector('[data-photo-prev]').addEventListener('click',() => stepBy(-1));
+  viewer.querySelector('[data-photo-next]').addEventListener('click',() => stepBy(1));
   new ResizeObserver(()=>{if(zoom>1)fit()}).observe(view);
   view.addEventListener('dblclick',e=>{
     if(Date.now()<suppressDoubleClick) return;
@@ -131,7 +178,7 @@ view.addEventListener('lostpointercapture',()=>{drag=undefined});
     const dx=t.clientX-start.x,dy=t.clientY-start.y,now=Date.now();
     const previous=start;start=undefined;
     if(previous.zoom<=1.015 && Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) {
-      if(e.cancelable)e.preventDefault(); display(selected+(dx<0?1:-1));return;
+      if(e.cancelable)e.preventDefault(); stepBy(dx<0?1:-1);return;
     }
     if(Math.hypot(dx,dy)<16 && now-previous.time<280) {
       if(lastTap && now-lastTap.time<330 && Math.hypot(t.clientX-lastTap.x,t.clientY-lastTap.y)<35) {
@@ -147,6 +194,6 @@ view.addEventListener('lostpointercapture',()=>{drag=undefined});
     }
     if (e.target === view && zoom>1.015) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault(); display(selected + (e.key === 'ArrowLeft' ? -1 : 1));
+      e.preventDefault(); stepBy(e.key === 'ArrowLeft' ? -1 : 1);
     }
   });
