@@ -583,3 +583,14 @@ dialog#menu[open].is-visible{
  .compact-cover .scene{bottom:1.1rem}
 }
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Portrait frame shown edge to edge, with aligned card heights. */
+.work.work-uncropped{flex-basis:min(20.708vw,24.511rem)}
+.work.work-uncropped .photo>img,
+.filmstrip img[src="wall-inlay.webp"]{object-fit:contain;transform:none}
+@media(max-width:940px){
+ .work.work-uncropped{flex-basis:31.555vw}
+}
+@media(max-width:740px){
+ .work.work-uncropped{flex-basis:min(56.911vw,17.468rem)}
+}
