@@ -34,29 +34,59 @@ let queued=false;
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{onScroll();queued=false})}};
 window.addEventListener('scroll',queue,{passive:true});
 window.addEventListener('resize',queue);onScroll();
-burger.addEventListener('click',()=>{menu.showModal();menu.scrollTop=0;burger.setAttribute('aria-expanded','true')});
-menu.addEventListener('close',()=>burger.setAttribute('aria-expanded','false'));
-matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches)menu.close()});
+let menuCloseTimer=0;
+function closeMenu(afterClose,immediate=false){
+  if(!menu.open||menuCloseTimer&&!immediate)return;
+  clearTimeout(menuCloseTimer);
+  const finish=()=>{
+    menuCloseTimer=0;
+    menu.close();
+    menu.classList.remove('is-visible','is-closing');
+    burger.setAttribute('aria-expanded','false');
+    afterClose?.();
+  };
+  if(immediate||reduce.matches){finish();return}
+  menu.classList.add('is-closing');
+  menu.classList.remove('is-visible');
+  menuCloseTimer=setTimeout(finish,610);
+}
+burger.addEventListener('click',()=>{
+  if(menu.open)return;
+  menu.showModal();menu.scrollTop=0;burger.setAttribute('aria-expanded','true');
+  void menu.offsetWidth;
+  menu.classList.add('is-visible');
+});
+menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches)closeMenu(undefined,true)});
 for(const b of $$('[data-light]')) b.addEventListener('click',()=>{
   $('#cover').classList.toggle('evening',b.dataset.light==='night');
   $$('[data-light]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
 });
 for(const dialog of $$('dialog')){
-  $('[data-close]',dialog).addEventListener('click',()=>dialog.close());
-  $$('a[href^="#"]',dialog).forEach(a=>a.addEventListener('click',()=>dialog.close()));
+  const dismiss=()=>dialog===menu?closeMenu():dialog.close();
+  $('[data-close]',dialog).addEventListener('click',dismiss);
+  $$('a[href^="#"]',dialog).forEach(a=>a.addEventListener('click',e=>{
+    if(dialog!==menu){dismiss();return}
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    closeMenu(()=>{location.hash=a.hash});
+  }));
   dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return;
     const rect=dialog.getBoundingClientRect();
-    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dismiss();
   });
 }
 function panel(key,title){
-  if(menu.open)menu.close();
+  if(menu.open)closeMenu(undefined,true);
   for(const el of $$('.sheet-inner>div'))el.hidden=el.id!==key+'-panel';
   $('#sheet-name').textContent=title;
   sheet.showModal();sheet.scrollTop=0;
 }
-$$('[data-discuss]').forEach(b=>b.addEventListener('click',()=>panel('talk','Обсудить проект')));
+$$('[data-discuss]').forEach(b=>b.addEventListener('click',()=>{
+  const open=()=>panel('talk','Обсудить проект');
+  if(menu.contains(b)&&menu.open)closeMenu(open);else open();
+}));
 
 const kitchenLabel='Кухня на этапе монтажа. При обработке фото убран инструмент.';
 const doorProtection=[
@@ -203,13 +233,13 @@ const groups={
 };
 function addPreviews(step,titles){
   const link=$('[data-doc]',step), images=groups[link.dataset.doc];
-  titles.forEach((title,i)=>{
-    const {src,label}=images[i];
+  images.forEach(({src,label},i)=>{
+    const title=titles[i]??label;
     const name=title.replace('\u00ad','');
     const item=button(label.startsWith(name)?label:name+'. '+label,()=>openGallery(images,i),'check-item');
     const image=new Image();
     image.alt='';image.loading='lazy';image.decoding='async';image.src=src;
-    $('.check-strip',step).append(image.cloneNode());
+    if(i<titles.length)$('.check-strip',step).append(image.cloneNode());
     const shot=document.createElement('span');
     shot.className='photo';shot.append(image);
     item.append(shot,title);
@@ -217,8 +247,8 @@ function addPreviews(step,titles){
   });
   $('span',link).textContent+=' · '+images.length;
 }
-addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция']);
-addPreviews($('#quality'),['Угломер','Правило','Боковой свет']);
+addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция','Коллектор в нише','Постирочная','Защита оборудования']);
+addPreviews($('#quality'),['Угломер','Правило','Боковой свет','Плоскость обшивки','Рёбра короба','Скрытый плинтус','Облицовка выступа','Угол плитки','Защита двери снаружи','Защита двери изнутри','Укрывка пола и окон','Откос под лампой','Контурная подсветка','Фреска']);
 function showPhotoStep(){
   const step=$$('.photo-step').find(el=>location.hash==='#'+el.id);
   if(!step)return;
