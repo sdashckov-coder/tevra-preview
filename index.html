@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b211b">
+  <title>TEVRA — Ремонт квартир по дизайн-проекту в Санкт-Петербурге</title>
+  <meta name="description" content="Реализуем дизайн-проекты квартир в Петербурге. Берём на себя инженерные системы, отделку и координацию мастеров. Примеры работ и расчёт бюджета без номера телефона.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="TEVRA. Ремонт квартир по дизайн-проекту">
+  <meta property="og:description" content="Санкт-Петербург. Фотографии с объектов, рабочие чертежи и предварительный расчёт стоимости ремонта.">
+  <meta property="og:image" content="https://tevra-atelier.effervescentbell64.chatgpt.site/day.webp">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" as="image" href="day.webp" fetchpriority="high">
+  <link rel="preload" href="cormorant.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="cormorant-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="manrope-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="manrope-bold.woff" as="font" type="font/woff" crossorigin>
+  <script>
+    // Measure before first paint. Mobile browser bars can resize even a 100svh iframe.
+    (() => {
+      const root = document.documentElement;
+      const mobile = matchMedia('(max-width: 940px), (pointer: coarse)');
+      let width;
+      function sizeCover() {
+        const w = innerWidth, h = innerHeight;
+        if (!w || !h || (mobile.matches && w === width)) return;
+        width = w;
+        root.style.setProperty('--cover-height', h + 'px');
+        root.classList.toggle('compact-cover', h <= (w <= 740 ? 735 : 680));
+        root.classList.toggle('portrait-cover', h >= w);
+      }
+      sizeCover();
+      window.addEventListener('resize', sizeCover);
+    })();
+  </script>
+  <link rel="stylesheet" href="atelier.css?v=16">
+  <script type="module" src="atelier.js?v=15"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2m11.2-11.2 2.2-2.2"/></symbol>
+ <symbol viewBox="0 0 24 24" id="moon"><path d="M21 13.3A9.2 9.2 0 1 1 10.7 3 8 8 0 0 0 21 13.3Z"/></symbol>
+ <symbol viewBox="0 0 28 20" id="nav-arrow"><path d="M1 10h25m-8-8 8 8-8 8"/></symbol>
+ <symbol viewBox="0 0 24 24" id="chev"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="close"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+ <symbol viewBox="0 0 24 24" id="star"><path d="M12 1.2 15 8.5 23 9.1 16.9 14.3 18.8 22 12 17.7 5.2 22 7.1 14.3 1 9.1 9 8.5Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="plus"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol viewBox="0 0 24 24" id="minus"><path d="M4 12h16"/></symbol>
+ <symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5 11-11"/></symbol>
+ <symbol viewBox="0 0 24 24" id="squares"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="zoom"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+ <symbol viewBox="0 0 24 24" id="page"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 11h8m-8 4h8m-8 4h5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="copy-icon"><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 7V3H4v14h4"/></symbol>
+</svg>
+<header id="mast">
+ <div class="frame bar">
+   <a class="wordmark" href="#top" aria-label="TEVRA. Архитектура жизни. На главную"><img src="tevra-logo.png" alt="TEVRA. Архитектура жизни" width="1429" height="437"></a>
+   <nav id="nav" aria-label="Главное меню">
+    <a href="#works">Работы</a><a href="#projects">Проекты</a><a href="#process">Как работаем</a><a href="#budget">Стоимость</a><a href="#reviews">Отзывы</a>
+   </nav>
+   <div class="end"><button class="pill outline header-cta" data-discuss>Обсудить проект</button>
+    <button class="burger" aria-controls="menu" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+   </div>
+ </div>
+</header>
+<dialog id="menu" aria-label="Навигация по сайту">
+ <div class="menu-cover">
+  <div class="menu-head">
+   <a class="wordmark" href="#top" aria-label="TEVRA. Архитектура жизни. В начало"><img src="tevra-logo.png" width="1429" height="437" alt="TEVRA. Архитектура жизни"></a>
+   <button aria-label="Закрыть меню" class="menu-close" data-close autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+ </div>
+ <nav aria-label="Меню на телефоне">
+  <a href="#works"><span aria-hidden="true">01</span>Наши работы<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
+  <a href="#projects"><span aria-hidden="true">02</span>Проекты квартир<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
+  <a href="#process"><span aria-hidden="true">03</span>Как работаем<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
+  <a href="#budget"><span aria-hidden="true">04</span>Стоимость ремонта<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
+  <a href="#reviews"><span aria-hidden="true">05</span>Отзывы клиентов<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
+ </nav>
+ <button class="pill pale" data-discuss>Обсудить проект</button>
+</dialog>
+<main id="main">
+ <section id="cover" aria-label="TEVRA, Санкт-Петербург">
+  <div class="backdrop" aria-hidden="true">
+   <img id="dayScene" src="day.webp" width="1672" height="941" alt="" fetchpriority="high">
+   <img id="nightScene" src="night.webp" width="1672" height="941" alt="" fetchpriority="low">
+  </div>
+  <div class="frame intro">
+   <div class="overline place">Санкт-Петербург</div>
+   <h1>Ремонт квартир<br><em>по дизайн-проекту</em></h1>
+   <p class="hero-copy">Согласуем смету и график до начала работ. <br>Любые изменения в бюджете утверждаете вы.</p>
+   <div class="intro-links">
+    <a class="pill pale" href="#budget">Рассчитать стоимость</a>
+    <a class="see" href="#works"><svg aria-hidden="true"><use href="#squares"/></svg>Смотреть работы</a>
+   </div>
+  </div>
+  <div class="frame scene">
+   <span class="scene-note">Визуализация интерьера</span>
+   <div class="light-switch" role="group" aria-label="Освещение гостиной">
+     <button type="button" aria-pressed="true" data-light="day"><svg aria-hidden="true"><use href="#sun"/></svg>День</button>
+     <button type="button" aria-pressed="false" data-light="night"><svg aria-hidden="true"><use href="#moon"/></svg>Вечер</button>
+   </div>
+  </div>
+ </section>
+ <section class="section frame" id="works">
+  <div class="section-head">
+   <div><p class="overline">Фотографии с объектов</p><h2>Точность <em>в деталях</em></h2></div>
+   <div class="controls">
+    <button class="circle prev" data-work="-1" aria-label="Предыдущие фотографии"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+    <button class="circle" data-work="1" aria-label="Следующие фотографии"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+   </div>
+  </div>
+  <div class="portfolio" id="works-reel" role="region" aria-label="Галерея фотографий" tabindex="0"></div>
+  <div class="reel-meter"><span></span></div>
+ </section>
+ <section class="section project-band" id="projects">
+  <div class="frame">
+   <div class="section-head"><div><p class="overline">Дизайн и чертежи</p><h2>Нам <em>доверяют</em></h2></div>
+    <p class="project-note">Примеры квартир, в которых команда компании TEVRA выполняла ремонт. Визуализации и рабочие чертежи проектов.</p></div>
+   <div class="case-layout">
+    <div id="case-list" role="group" aria-label="Выбор квартиры"></div>
+    <div class="case-images" id="case-images">
+     <button class="case-main photo" aria-label="Открыть визуализацию проекта"><img src="project-1-render-1.webp" alt="Гостиная · визуализация" width="1280" height="870" loading="lazy"><span class="lens"><svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
+     <div class="case-caption"><span id="case-label">Гостиная · визуализация</span><button class="txt" id="drawings">Чертежи</button></div>
+    </div>
+    <div id="case-text" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+ <section id="process" class="frame section">
+  <div class="process-layout">
+   <div class="process-title">
+    <p class="overline">Как работаем</p><h2>От сметы <br><em>до приёмки</em></h2>
+   </div>
+   <button class="estimate-sample" type="button" data-doc="estimate" aria-label="Рассмотреть пример сметы TEVRA, 2 страницы">
+    <span class="paper-stage">
+     <img class="sheet-back" src="estimate-detail.svg?v=6" alt="" width="794" height="1123" loading="lazy">
+     <img class="sheet-front" src="estimate-summary.svg?v=9" alt="Сводная смета TEVRA с диаграммой распределения затрат" width="1135" height="1605" loading="lazy">
+    </span>
+    <span class="sample-caption"><span>Пример сметы TEVRA</span><span>2 страницы<svg aria-hidden="true"><use href="#zoom"/></svg></span></span>
+   </button>
+   <div class="steps">
+     <details open>
+      <summary>Смета и оплата</summary>
+      <p>По каждой позиции в смете видны объём работ, цена за единицу и стоимость. Порядок приёмки и оплаты закрепляем в договоре.</p>
+      <p>Если решите добавить подсветку или перенести розетки, сначала согласуем с вами стоимость изменений.</p>
+     </details>
+     <details>
+      <summary>Сроки и координация</summary>
+      <p>До начала ремонта вы получаете график со сроками каждого этапа. Мы координируем мастеров и проверяем готовность объекта к следующему этапу.</p>
+      <button class="doclink" data-doc="timeline"><svg aria-hidden="true"><use href="#page"/></svg>Посмотреть график работ</button>
+     </details>
+     <details id="engineering" class="photo-step">
+      <summary><span>Скрытые работы и&nbsp;инженерия</span><span class="check-strip" aria-hidden="true"></span></summary>
+      <p>Пока стены открыты, фотографируем трубы и проводку, отмечаем расстояния до них и оформляем акт скрытых работ.</p>
+      <p>Фильтры и краны оставляем доступными через люк. По подписям видно, где перекрыть воду для каждого прибора.</p>
+      <div class="check-preview" role="group" aria-label="Инженерные узлы"></div>
+      <button class="doclink" data-doc="engineering"><svg aria-hidden="true"><use href="#squares"/></svg><span>Все фото инженерных узлов</span></button>
+     </details>
+     <details id="quality" class="photo-step">
+      <summary><span>Контроль качества</span><span class="check-strip" aria-hidden="true"></span></summary>
+      <p>Ещё на этапе штукатурки проверяем углы и плоскость стен под встроенную мебель. Перед покраской осматриваем стены и откосы в скользящем свете.</p>
+      <div class="check-preview" role="group" aria-label="Как проверяем отделку"></div>
+      <button class="doclink" data-doc="check"><svg aria-hidden="true"><use href="#squares"/></svg><span>Все фото с объектов</span></button>
+     </details>
+   </div>
+  </div>
+ </section>
+ <section class="section budget-band" id="budget">
+  <div class="frame">
+   <div class="section-head">
+    <div><p class="overline">Калькулятор</p><h2>Бюджет <em>ремонта</em></h2></div>
+    <p class="project-note">Узнайте стоимость работ и черновых материалов. Номер телефона не нужен.</p>
+   </div>
+   <div class="calc">
+    <form id="cost" autocomplete="off">
+     <fieldset><legend>Тип жилья</legend>
+      <div class="picks">
+       <label><input type="radio" name="property" value="new" checked><span>Новостройка</span></label>
+       <label><input type="radio" name="property" value="secondary"><span>Вторичка</span></label>
+       <label><input type="radio" name="property" value="historic"><span>Старый фонд</span></label>
+      </div>
+     </fieldset>
+     <div class="field-row">
+      <label>Площадь, м²<input type="text" name="area" id="area" value="80" inputmode="decimal" maxlength="8" aria-describedby="area-error"></label>
+      <label>Комнаты<select name="rooms"><option value="0">Студия</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label>Санузлы<select name="baths"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+     </div>
+     <p id="area-error" hidden role="alert">Укажите площадь от 10 до 1 000 м².</p>
+     <fieldset><legend>Высота потолков</legend>
+      <div class="picks">
+       <label><input type="radio" name="height" value="standard" checked><span>2,6–2,9 м</span></label>
+       <label><input type="radio" name="height" value="high"><span>3–3,3 м</span></label>
+       <label><input type="radio" name="height" value="custom"><span>Другая</span></label>
+      </div>
+     </fieldset>
+     <div class="extras">
+      <label><input type="checkbox" name="panoramic"><span>Панорамное остекление</span></label>
+      <div><label><input type="checkbox" name="demolition"><span>Полный демонтаж</span></label><button class="txt" type="button" data-doc="demolition">Что входит</button></div>
+     </div>
+    </form>
+    <div class="quote-box">
+     <div aria-live="polite" aria-atomic="true">
+      <div class="breakdown" role="group" aria-label="Предварительная стоимость">
+       <div>
+        <p id="work-label">Работы</p>
+        <output form="cost" id="work-sum" aria-labelledby="work-label" aria-describedby="work-rate"></output>
+        <small id="work-rate"></small>
+       </div>
+       <div>
+        <p id="mat-label">Черновые материалы</p>
+        <output form="cost" id="mat-sum" aria-labelledby="mat-label" aria-describedby="mat-rate"></output>
+        <small id="mat-rate"></small>
+       </div>
+      </div>
+      <p class="custom-estimate" hidden></p>
+     </div>
+     <p class="exclusions">Чистовые материалы, вентиляцию, кондиционирование и умный дом считаем отдельно. <span id="old-house" hidden>Замена и усиление перекрытий требуют обследования и в расчёт не входят. </span>Точную смету составим по проекту.</p>
+     <div class="price-actions"><a class="pill pale" id="save" role="button" href="#budget" download title="Скачать расчёт в PDF">Сохранить PDF</a><button type="button" id="copy" class="doclink"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Копировать</span></button><button class="pill pale" type="button" id="custom-discuss" data-discuss hidden>Обсудить проект</button></div>
+     <div id="pdf-tools" hidden>
+      <span role="status" id="pdf-status"></span>
+      <a class="txt" id="pdf-open">Открыть PDF</a>
+      <button class="txt" id="pdf-help" aria-haspopup="dialog">Как сохранить?</button>
+     </div>
+    </div>
+   </div>
+   <p class="smallprint">Расчёт ориентировочный и не является публичной офертой.</p>
+  </div>
+ </section>
+ <section id="reviews" class="frame section">
+   <div class="overline">Отзывы заказчиков</div>
+   <div class="testimony">
+    <button class="circle prev" data-quote="-1" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+    <div id="quotes" aria-live="polite"></div>
+    <button class="circle" data-quote="1" aria-label="Следующий отзыв"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+   </div>
+   <div id="people" role="group" aria-label="Выбрать отзыв"></div>
+ </section>
+ <section id="contact">
+  <img loading="lazy" src="night.webp" alt="" width="1672" height="941">
+  <div class="frame">
+    <div class="overline">Санкт-Петербург</div>
+    <h2>Смета <em>по проекту</em></h2>
+    <p>Пришлите рабочие чертежи и расскажите о состоянии квартиры. Уточним состав работ и назовём срок подготовки сметы.</p>
+    <button class="pill pale" data-discuss>Обсудить проект</button>
+  </div>
+ </section>
+</main>
+<footer><div class="frame">
+ <a href="#top" class="footer-logo" aria-label="TEVRA. Архитектура жизни. В начало"><img src="tevra-logo.png" alt="TEVRA. Архитектура жизни" width="1429" height="437"></a>
+ <nav aria-label="Разделы внизу страницы"><a href="#works">Работы</a><a href="#projects">Проекты</a><a href="#process">Как работаем</a><a href="#budget">Стоимость</a><a href="#reviews">Отзывы</a></nav>
+ <a href="#top" class="txt">Наверх</a>
+</div></footer>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-name">
+ <div class="sheet-inner">
+  <button class="icon" data-close aria-label="Закрыть окно"><svg><use href="#close"/></svg></button>
+  <h2 id="sheet-name"></h2>
+  <div id="talk-panel" hidden>
+   <p>Подготовьте планировку или дизайн-проект. Укажите площадь, тип дома и желаемую дату начала ремонта.</p>
+   <p class="soon">Контакты TEVRA скоро появятся здесь.</p>
+   <a class="pill dark" href="#budget">Рассчитать стоимость</a>
+  </div>
+  <div id="demo-panel" hidden>
+   <p data-prop="new">Снимаем предусмотренные проектом элементы отделки и оборудование от застройщика. Вывозим строительный мусор.</p>
+   <p data-prop="secondary">Разбираем старую отделку, ненесущие перегородки, сантехнику и внутриквартирные сети по проекту. Вывозим строительный мусор. Общедомовые сети в расчёт не входят.</p>
+   <p data-prop="historic">По проекту разбираем старую отделку, ненесущие перегородки, сантехнику и внутриквартирные сети. При необходимости снимаем полы до перекрытия, включая лаги и засыпку. Вывозим мусор. Несущие конструкции и общедомовые сети в расчёт не входят.</p>
+   <p>Частичный демонтаж рассчитываем по объёму работ.</p>
+  </div>
+  <div id="timeline-panel" hidden>
+    <p>Пример для одной квартиры. Видно, какие работы идут параллельно и когда начинается чистовая отделка.</p>
+    <div class="gantt-mobile" aria-label="График по этапам, февраль – июль"><div class="mobile-months" aria-hidden="true"><span>Фев</span><span>Мар</span><span>Апр</span><span>Май</span><span>Июн</span><span>Июл</span></div><div class="mobile-stage"><div class="mobile-stage-title">Обустройство объекта и демонтаж</div><div class="mobile-stage-dates">10–23 фев.</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar prep" style="grid-column:2/4"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Штукатурные работы</div><div class="mobile-stage-dates">24 фев. – 9 мар.</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar base" style="grid-column:4/6"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Черновые работы с полами</div><div class="mobile-stage-dates">10–23 мар.</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar base" style="grid-column:6/8"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Электромонтаж (черновой)</div><div class="mobile-stage-dates">17 мар. – 27 апр.</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar eng" style="grid-column:7/13"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Электромонтаж (чистовой)</div><div class="mobile-stage-dates">9–29 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar eng" style="grid-column:19/22"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Кондиционирование</div><div class="mobile-stage-dates">24 мар. – 4 мая</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar eng" style="grid-column:8/14"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Сантехника (черновая)</div><div class="mobile-stage-dates">14 апр. – 4 мая</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar eng" style="grid-column:11/14"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Сантехника (чистовая)</div><div class="mobile-stage-dates">2–15 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar eng" style="grid-column:18/20"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Общестроительные работы</div><div class="mobile-stage-dates">17–23 фев.; 28 апр. – 11 мая; 2–8 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar base" style="grid-column:3/4"></span><span class="mobile-bar base" style="grid-column:13/15"></span><span class="mobile-bar base" style="grid-column:18/19"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Малярные работы</div><div class="mobile-stage-dates">21 апр. – 15 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar finish" style="grid-column:12/20"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Плиточные работы</div><div class="mobile-stage-dates">12 мая – 1 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar finish" style="grid-column:15/18"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Укладка напольного покрытия</div><div class="mobile-stage-dates">26 мая – 8 июня; 16–22 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar finish" style="grid-column:17/19"></span><span class="mobile-bar finish" style="grid-column:20/21"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Устройство потолков</div><div class="mobile-stage-dates">16–29 июня</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar finish" style="grid-column:20/22"></span></div></div><div class="mobile-stage"><div class="mobile-stage-title">Прочие работы</div><div class="mobile-stage-dates">10 фев. – 3 авг.</div><div class="mobile-stage-track" aria-hidden="true"><span class="mobile-bar other" style="grid-column:2/27"></span></div></div></div>
+
+  </div>
+  <div id="response-panel" hidden><p></p></div>
+  <div id="manual-panel" hidden><label>Выделите и скопируйте текст расчёта<textarea rows="9" readonly></textarea></label></div>
+  <div id="file-panel" hidden>
+   <p id="pdf-advice">На iPhone откройте PDF и в меню «Поделиться» выберите «Сохранить в Файлы».</p>
+   <div class="file-actions">
+    <a class="pill dark" id="pdf-view">Открыть PDF</a>
+    <button class="doclink" type="button" id="pdf-print">Печать</button>
+   </div>
+   <p>Если приложение блокирует скачивание, откройте ссылку в браузере. В ней сохранены параметры квартиры.</p>
+   <button class="txt" type="button" id="pdf-link">Скопировать ссылку</button>
+   <input id="pdf-url" type="text" readonly hidden aria-label="Ссылка на расчёт">
+  </div>
+ </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="photo-title">
+ <div class="photo-top">
+  <span id="photo-count"></span><h2 id="photo-title"></h2>
+  <div class="photo-tools"><button class="icon" id="smaller" aria-label="Уменьшить"><svg><use href="#minus"/></svg></button><button class="icon" id="larger" aria-label="Увеличить"><svg><use href="#plus"/></svg></button><button class="icon" data-close aria-label="Закрыть фото"><svg><use href="#close"/></svg></button></div>
+ </div>
+ <div class="photo-viewport" tabindex="0"><div class="photo-canvas"><img class="photo-full" alt=""></div></div>
+ <div class="photo-footer">
+  <button class="circle prev" data-photo-prev aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+  <div class="filmstrip" aria-label="Фотографии и документы"></div>
+  <button class="circle" data-photo-next aria-label="Следующее фото"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+ </div>
+</dialog>
+<div id="printed-estimate" hidden></div>
+</body></html>
