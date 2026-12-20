@@ -284,12 +284,17 @@ dialog[open]:not(#viewer),.in{animation:show .38s var(--timing) both}
 .mobile-bar{background:#695141}.mobile-bar.finish{background:#876446}.mobile-bar.prep{background:#835939}.mobile-bar.eng{background:#506465}.mobile-bar.other{background:#978f7d}
 /* Mobile navigation */
 #menu{margin:0;max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;color:var(--paper);background:#221d19;overflow:auto;padding:0 var(--gutter) max(1.45rem,env(safe-area-inset-bottom))}
-#menu[open]{display:flex;flex-direction:column}
+dialog#menu[open]{display:flex;flex-direction:column;animation:menu-enter .34s cubic-bezier(.22,.7,.25,1) both}
+#menu[open]::backdrop{animation:menu-backdrop-in .3s ease-out both}
+@keyframes menu-enter{from{opacity:0;transform:translateX(1rem)}to{opacity:1;transform:translateX(0)}}
+@keyframes menu-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#menu[open]::backdrop{animation:none}}
 #menu :focus-visible{outline-color:var(--paper)}
 .menu-cover{flex:1 1 32%;margin-inline:calc(-1 * var(--gutter));min-height:var(--head);padding-inline:var(--gutter);background:linear-gradient(180deg,#100b07cb,#100b076b 21%,transparent 50%,#221d1944 68%,#221d19 100%),url(night.webp) 66% 52% / cover}
 .menu-head{min-height:var(--head);display:flex;align-items:center;justify-content:space-between}
-.menu-close{color:#fff;display:grid;place-items:center;width:2.8rem;height:2.8rem;margin-right:-.45rem}
-.menu-close svg{width:1.95rem;height:1.95rem;stroke-width:1.2}
+#menu .menu-head:focus{outline:none}
+.menu-close{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:50%;color:#fff;display:grid;place-items:center;width:2.8rem;height:2.8rem;margin-right:-.45rem}
+.menu-close svg{width:1.45rem;height:1.45rem;stroke-width:1.35}
 #menu nav{display:flex;flex:none;flex-direction:column;align-items:stretch}
 #menu nav a{display:flex;align-items:center;min-height:clamp(3.35rem,9.85dvh,5.8rem);padding:.7rem 0;gap:clamp(1.15rem,6vw,2.3rem);font-size:clamp(1.06rem,4.45vw,1.3rem);letter-spacing:-.02em;border-bottom:1px solid #f8f6f130;transition:color .2s}
 #menu nav span{font-size:.78rem;line-height:1;letter-spacing:.045em;font-variant-numeric:tabular-nums;color:#c5b6a8;width:1.2rem}

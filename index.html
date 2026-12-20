@@ -35,7 +35,7 @@
       window.addEventListener('resize', sizeCover);
     })();
   </script>
-  <link rel="stylesheet" href="atelier.css?v=17">
+  <link rel="stylesheet" href="atelier.css?v=20">
   <script type="module" src="atelier.js?v=15"></script>
 </head>
 <body id="top">
@@ -68,9 +68,9 @@
 </header>
 <dialog id="menu" aria-label="Навигация по сайту">
  <div class="menu-cover">
-  <div class="menu-head">
+  <div class="menu-head" tabindex="-1" autofocus>
    <a class="wordmark" href="#top" aria-label="TEVRA. Архитектура жизни. В начало"><img src="tevra-logo.png" width="1429" height="437" alt="TEVRA. Архитектура жизни"></a>
-   <button aria-label="Закрыть меню" class="menu-close" data-close autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+   <button aria-label="Закрыть меню" class="menu-close" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
   </div>
  </div>
  <nav aria-label="Меню на телефоне">
