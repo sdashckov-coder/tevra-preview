@@ -465,6 +465,8 @@ dialog[open]:not(#viewer),.in{animation:show .38s var(--timing) both}
  .smallprint{line-height:1.5;font-size:.81rem}
  .budget-band{padding-bottom:2rem;--budget-scale:.86;zoom:var(--budget-scale)}
  .budget-band .section-head h2{font-size:calc(clamp(2.75rem,10vw,4.35rem) / var(--budget-scale))}
+ /* Keep the native iOS input text at least 16px after the calculator zoom. */
+ .budget-band .field-row :is(input,select){font-size:max(1.1rem,calc(16.25px / var(--budget-scale)))}
  #reviews{position:relative}
  .testimony{display:block;position:static;margin:2.35rem 0 1.85rem}
  #quotes blockquote{font-size:clamp(1.93rem,6.65vw,2.77rem);line-height:1.16}
