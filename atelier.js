@@ -67,8 +67,6 @@ const whatsapp=$('#contact [data-discuss]').href;
 const chatLink=message=>whatsapp+'?text='+encodeURIComponent(message);
 const projectLink=chatLink('Здравствуйте! Хочу обсудить ремонт квартиры по дизайн-проекту. Подскажите, что необходимо для оценки стоимости и сроков?');
 for(const a of $$('[data-discuss]'))a.href=projectLink;
-// Follow the external link in the tap itself, without waiting for the menu animation.
-$('[data-discuss]',menu).addEventListener('click',()=>closeMenu());
 for(const dialog of $$('dialog')){
   const dismiss=()=>dialog===menu?closeMenu():dialog.close();
   $('[data-close]',dialog).addEventListener('click',dismiss);

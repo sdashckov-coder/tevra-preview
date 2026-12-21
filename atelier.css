@@ -317,12 +317,12 @@ dialog#menu[open].is-visible{
  transition:opacity .52s ease-out,transform .62s cubic-bezier(.2,.72,.24,1);
 }
 #menu[open].is-visible::backdrop{opacity:1;transition:opacity .52s ease-out}
-#menu nav a,#menu > .pill{
+#menu nav a{
  opacity:0;transform:translateY(.75rem);
  transition:opacity .25s ease,transform .28s ease-in;
  transition-delay:calc((5 - var(--menu-step,0)) * 34ms);
 }
-#menu.is-visible nav a,#menu.is-visible > .pill{
+#menu.is-visible nav a{
  opacity:1;transform:translateY(0);
  transition:opacity .42s ease-out,transform .45s cubic-bezier(.2,.72,.24,1);
  transition-delay:calc(92ms + var(--menu-step,0) * 62ms);
@@ -331,7 +331,7 @@ dialog#menu[open].is-visible{
 #menu nav a:nth-child(3){--menu-step:2}
 #menu nav a:nth-child(4){--menu-step:3}
 #menu nav a:nth-child(5){--menu-step:4}
-#menu > .pill{--menu-step:5}
+#menu nav a:nth-child(6){--menu-step:5}
 #menu.is-closing{pointer-events:none}
 #menu :focus-visible{outline-color:var(--paper)}
 .menu-cover{flex:1 1 32%;margin-inline:calc(-1 * var(--gutter));min-height:var(--head);padding-inline:var(--gutter);background:linear-gradient(180deg,#100b07cb,#100b076b 21%,transparent 50%,#221d1944 68%,#221d19 100%),url(night.webp) 66% 52% / cover}
@@ -346,7 +346,11 @@ dialog#menu[open].is-visible{
 #menu nav a:is([aria-current],:active){color:#e8c19a}
 #menu nav a[aria-current] svg{color:inherit;transform:rotate(90deg)}
 #menu nav a[aria-current] span{color:inherit}
-#menu .pill{min-height:3.45rem;margin-top:clamp(1.3rem,4.5dvh,3rem);font-size:1rem}
+.header-cta.header-cta-mobile{display:none}
+@media(max-width:940px){
+ .header-cta.header-cta-desktop{display:none}
+ .header-cta.header-cta-mobile{display:inline-flex}
+}
 @media(max-height:500px){
  .menu-cover{background:var(--brown);flex-basis:var(--head)}
  #menu .menu-head{min-height:4rem}
