@@ -172,13 +172,30 @@ h1 em{letter-spacing:-.032em}
 .check-strip{display:flex;flex:none;gap:3px;margin:-.5rem .5rem -.5rem auto}
 .check-strip img{width:clamp(1.7rem,2.7vw,2.85rem);aspect-ratio:4/5;object-fit:cover}
 .photo-step[open] .check-strip{display:none}
-.check-preview{margin-top:1.35rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.check-window{position:relative;margin-top:1.35rem;--hint-cycle:5.2s;--hint-delay:.55s}
+.check-preview{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .check-track{
  --preview-gap:clamp(.45rem,1vw,.86rem);
  display:grid;grid-auto-flow:column;gap:var(--preview-gap);
  grid-auto-columns:calc((100% - 2 * var(--preview-gap)) / 3);
 }
 .check-preview::-webkit-scrollbar{display:none}
+/* A brief glimpse of the adjacent photo, then a long, fully still reading interval. */
+.check-window.hinting .check-track{animation:peek var(--hint-cycle) var(--hint-delay) infinite}
+.check-window.hinting:after{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,var(--paper),transparent 14px,transparent calc(100% - 14px),var(--paper));
+ animation:soft-edges var(--hint-cycle) var(--hint-delay) infinite;
+}
+@keyframes peek{
+ 0%{transform:translateX(0);animation-timing-function:cubic-bezier(.42,0,.2,1)}
+ 11%,15%{transform:translateX(var(--hint-offset));animation-timing-function:cubic-bezier(.4,0,.22,1)}
+ 29%,100%{transform:translateX(0)}
+}
+@keyframes soft-edges{
+ 0%,29%,100%{opacity:0}
+ 9%,16%{opacity:.9}
+}
 .check-item{text-align:left;align-self:start;cursor:zoom-in;font-size:clamp(.84rem,1.1vw,.98rem);font-weight:700;letter-spacing:-.02em}
 .check-item .photo{aspect-ratio:4/5;margin-bottom:.62rem}
 #engineering img[src$="/eng-installation.webp"]{object-position:center 95%}

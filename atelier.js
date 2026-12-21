@@ -234,31 +234,31 @@ const groups={
  ]
 };
 // Long descriptions can leave the photos below the fold when a step opens.
-function hintWhenVisible(step,rail,track){
-  if(!('IntersectionObserver' in window)||!track.animate)return;
-  let hint;
+function hintWhenVisible(step,rail){
+  if(!('IntersectionObserver' in window))return;
+  const frame=rail.parentElement;
+  let active=false;
   const observer=new IntersectionObserver(entries=>{
     const entry=entries.at(-1);
-    if(!step.open||entry.intersectionRatio<.45)return;
-    observer.unobserve(rail);
     const room=rail.scrollWidth-rail.clientWidth;
-    if(room<2||reduce.matches)return;
-    // Animate the row as a single layer. Native scrolling stays at the user's position.
-    const shift=Math.min(32,rail.clientWidth*.085,room/2)*(rail.scrollLeft>room/2?1:-1);
-    hint=track.animate([
-      {transform:'translateX(0)',easing:'ease-in-out'},
-      {transform:'translateX('+shift+'px)',offset:.44,easing:'ease-in-out'},
-      {transform:'translateX(0)'}
-    ],{duration:860,delay:180});
+    const show=active&&step.open&&entry.intersectionRatio>=.45&&room>2&&!reduce.matches;
+    if(show){
+      const shift=Math.min(38,rail.clientWidth*.10,room/2)*(rail.scrollLeft>room/2?1:-1);
+      frame.style.setProperty('--hint-offset',shift+'px');
+    }
+    frame.classList.toggle('hinting',show);
   },{threshold:.45});
   function stop(){
+    active=false;
     observer.disconnect();
-    hint?.cancel();
-    hint=undefined;
+    frame.classList.remove('hinting');
   }
   step.addEventListener('toggle',()=>{
     stop();
-    if(step.open&&!reduce.matches)observer.observe(rail);
+    if(step.open&&!reduce.matches){
+      active=true;
+      observer.observe(rail);
+    }
   });
   // Never pull the strip back under a finger, keyboard focus or trackpad.
   for(const event of ['pointerdown','touchstart','focusin','keydown']){
@@ -287,7 +287,7 @@ function addPreviews(step,titles){
   });
   expanded.append(track);
   $('span',link).textContent+=' · '+images.length;
-  hintWhenVisible(step,expanded,track);
+  hintWhenVisible(step,expanded);
 }
 addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция','Коллектор в нише','Постирочная','Защита оборудования']);
 addPreviews($('#quality'),['Угломер','Правило','Боковой свет','Плоскость обшивки','Рёбра короба','Скрытый плинтус','Облицовка выступа','Угол плитки','Защита двери снаружи','Защита двери изнутри','Укрывка пола и окон','Откос под лампой','Контурная подсветка','Фреска']);
