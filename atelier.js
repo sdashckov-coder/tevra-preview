@@ -1,4 +1,4 @@
-import {openGallery} from './viewer.js?v=30';
+import {openGallery} from './viewer.js?v=31';
 import {estimateBreakdown} from './calculator-model.js';
 import {makeSheet} from './estimate.js?v=5';
 
@@ -233,9 +233,45 @@ const groups={
   pic('fresco-light','Проверяем стыки полотен фрески при включённой подсветке.')
  ]
 };
+// Long descriptions can leave the photos below the fold when a step opens.
+function hintWhenVisible(step,rail,track){
+  if(!('IntersectionObserver' in window)||!track.animate)return;
+  let hint;
+  const observer=new IntersectionObserver(entries=>{
+    const entry=entries.at(-1);
+    if(!step.open||entry.intersectionRatio<.45)return;
+    observer.unobserve(rail);
+    const room=rail.scrollWidth-rail.clientWidth;
+    if(room<2||reduce.matches)return;
+    // Animate the row as a single layer. Native scrolling stays at the user's position.
+    const shift=Math.min(32,rail.clientWidth*.085,room/2)*(rail.scrollLeft>room/2?1:-1);
+    hint=track.animate([
+      {transform:'translateX(0)',easing:'ease-in-out'},
+      {transform:'translateX('+shift+'px)',offset:.44,easing:'ease-in-out'},
+      {transform:'translateX(0)'}
+    ],{duration:860,delay:180});
+  },{threshold:.45});
+  function stop(){
+    observer.disconnect();
+    hint?.cancel();
+    hint=undefined;
+  }
+  step.addEventListener('toggle',()=>{
+    stop();
+    if(step.open&&!reduce.matches)observer.observe(rail);
+  });
+  // Never pull the strip back under a finger, keyboard focus or trackpad.
+  for(const event of ['pointerdown','touchstart','focusin','keydown']){
+    rail.addEventListener(event,stop,{passive:true});
+  }
+  rail.addEventListener('wheel',e=>{if(e.deltaX||e.shiftKey)stop()},{passive:true});
+  reduce.addEventListener('change',stop);
+}
 function addPreviews(step,titles){
   const link=$('[data-doc]',step), images=groups[link.dataset.doc];
   const collapsed=$('.check-strip',step), expanded=$('.check-preview',step);
+  const track=document.createElement('div');
+  track.className='check-track';
   const collapsedCount=3;
   images.forEach(({src,label},i)=>{
     const title=titles[i]??label;
@@ -247,29 +283,11 @@ function addPreviews(step,titles){
     const shot=document.createElement('span');
     shot.className='photo';shot.append(image);
     item.append(shot,title);
-    expanded.append(item);
+    track.append(item);
   });
+  expanded.append(track);
   $('span',link).textContent+=' · '+images.length;
-
-  // A brief visual hint, not a scroll: the row stays exactly where the user left it.
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let hint=[];
-  const cancelHint=()=>{hint.forEach(animation=>animation.cancel());hint=[];};
-  step.addEventListener('toggle',()=>{
-    cancelHint();
-    if(!step.open||reduced.matches||!expanded.firstElementChild?.animate)return;
-    const available=expanded.scrollWidth-expanded.clientWidth;
-    if(available<8||Math.abs(expanded.scrollLeft)>2)return;
-    const distance=Math.min(24,available);
-    hint=[...expanded.children].map(card=>card.animate([
-      {transform:'translateX(0)'},
-      {transform:`translateX(-${distance}px)`,offset:.47},
-      {transform:'translateX(0)'}
-    ],{duration:680,easing:'ease-in-out'}));
-  });
-  for(const event of ['pointerdown','touchstart','wheel','keydown']){
-    expanded.addEventListener(event,cancelHint,{passive:true});
-  }
+  hintWhenVisible(step,expanded,track);
 }
 addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция','Коллектор в нише','Постирочная','Защита оборудования']);
 addPreviews($('#quality'),['Угломер','Правило','Боковой свет','Плоскость обшивки','Рёбра короба','Скрытый плинтус','Облицовка выступа','Угол плитки','Защита двери снаружи','Защита двери изнутри','Укрывка пола и окон','Откос под лампой','Контурная подсветка','Фреска']);

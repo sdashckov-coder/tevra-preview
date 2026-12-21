@@ -35,8 +35,8 @@
       window.addEventListener('resize', sizeCover);
     })();
   </script>
-  <link rel="stylesheet" href="atelier.css?v=29">
-  <script type="module" src="atelier.js?v=30"></script>
+  <link rel="stylesheet" href="atelier.css?v=31">
+  <script type="module" src="atelier.js?v=31"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
@@ -294,7 +294,9 @@
   <span id="photo-count"></span><h2 id="photo-title"></h2>
   <div class="photo-tools"><button class="icon" id="smaller" aria-label="Уменьшить"><svg><use href="#minus"/></svg></button><button class="icon" id="larger" aria-label="Увеличить"><svg><use href="#plus"/></svg></button><button class="icon" data-close aria-label="Закрыть фото"><svg><use href="#close"/></svg></button></div>
  </div>
- <div class="photo-viewport" tabindex="0"><div class="photo-canvas"><img class="photo-full" alt=""></div></div>
+ <div class="photo-stage">
+  <div class="photo-viewport" tabindex="0"><div class="photo-canvas"></div></div>
+ </div>
  <div class="photo-footer">
   <button class="circle prev" data-photo-prev aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#chev"/></svg></button>
   <div class="filmstrip" aria-label="Фотографии и документы"></div>
