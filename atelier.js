@@ -62,6 +62,13 @@ for(const b of $$('[data-light]')) b.addEventListener('click',()=>{
   $('#cover').classList.toggle('evening',b.dataset.light==='night');
   $$('[data-light]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
 });
+// Keep project enquiries independent from the visitor's sample calculations.
+const whatsapp=$('#contact [data-discuss]').href;
+const chatLink=message=>whatsapp+'?text='+encodeURIComponent(message);
+const projectLink=chatLink('Здравствуйте! Хочу обсудить ремонт квартиры по дизайн-проекту. Подскажите, что необходимо для оценки стоимости и сроков?');
+for(const a of $$('[data-discuss]'))a.href=projectLink;
+// Follow the external link in the tap itself, without waiting for the menu animation.
+$('[data-discuss]',menu).addEventListener('click',()=>closeMenu());
 for(const dialog of $$('dialog')){
   const dismiss=()=>dialog===menu?closeMenu():dialog.close();
   $('[data-close]',dialog).addEventListener('click',dismiss);
@@ -83,10 +90,6 @@ function panel(key,title){
   $('#sheet-name').textContent=title;
   sheet.showModal();sheet.scrollTop=0;
 }
-$$('[data-discuss]').forEach(b=>b.addEventListener('click',()=>{
-  const open=()=>panel('talk','Обсудить проект');
-  if(menu.contains(b)&&menu.open)closeMenu(open);else open();
-}));
 
 const kitchenLabel='Кухня на этапе монтажа. При обработке фото убран инструмент.';
 const doorProtection=[
@@ -303,9 +306,10 @@ $$('[data-quote]').forEach(b=>b.addEventListener('click',()=>showQuote(quote+Num
 enableSwipe(quotes,dir=>showQuote(quote+dir));showQuote(0);
 
 
-// A single snapshot drives the cost card, the printable sheet and the clipboard.
+// One snapshot for the card, PDF, clipboard and explicit estimate enquiry.
 const form=$('#cost'),area=$('#area'),save=$('#save'),copy=$('#copy');
-const custom=$('.custom-estimate'),talk=$('#custom-discuss'),error=$('#area-error');
+const custom=$('.custom-estimate'),error=$('#area-error');
+const projectChat=$('#budget [data-discuss]'),estimateChat=$('#estimate-chat');
 const properties={new:'Новостройка',secondary:'Вторичка',historic:'Старый фонд'};
 const heights={standard:'2,6–2,9 м',high:'3–3,3 м'};
 const pdfTools=$('#pdf-tools'),pdfStatus=$('#pdf-status'),printable=$('#printed-estimate');
@@ -321,23 +325,46 @@ function clearPDF(){
  pdfUrl.hidden=true;pdfUrl.value='';pdfLink.textContent='Скопировать ссылку';
  printable.replaceChildren();
 }
-function renderCost(){
+function readCost(){
  const data=new FormData(form);
- const house=data.get('property'),height=data.get('height'),s=area.value.trim().replace(',','.');
+ const s=area.value.trim().replace(',','.');
  const size=/^\d+(?:\.\d+)?$/.test(s)?Number(s):NaN;
- const state={area:size,property:house,rooms:Number(data.get('rooms')),baths:Number(data.get('baths')),height,panoramic:data.has('panoramic'),demolition:data.has('demolition')};
+ return {area:size,property:data.get('property'),rooms:Number(data.get('rooms')),baths:Number(data.get('baths')),height:data.get('height'),panoramic:data.has('panoramic'),demolition:data.has('demolition')};
+}
+const defaults=readCost();
+let edited=false;
+function updateChat(estimate){
+ // Loading a saved calculation, returning to defaults or invalidating the
+ // estimate should never attach example or outdated figures.
+ const canShare=edited && estimate && Object.keys(defaults).some(key=>estimate.state[key]!==defaults[key]);
+ projectChat.hidden=Boolean(canShare);
+ estimateChat.hidden=!canShare;
+ if(!canShare){
+  estimateChat.removeAttribute('href');
+  return;
+ }
+ const message=[
+  'Здравствуйте! Хочу уточнить предварительную стоимость ремонта и обсудить возможность сотрудничества.',
+  '',...estimate.facts.map(([name,value])=>name+' — '+value),
+  '',...estimate.rows.map(([name,price])=>name+' '+price)
+ ].join('\n');
+ estimateChat.href=chatLink(message);
+}
+function renderCost(){
+ const state=readCost();
+ const {area:size,property:house,height}=state;
  const result=estimateBreakdown(state);
  const invalid=!Number.isFinite(size)||size<10||size>1000;
  error.hidden=!invalid;area.setAttribute('aria-invalid',String(invalid));
  for(const el of $$('[data-prop]'))el.hidden=el.dataset.prop!==house;
  $('#old-house').hidden=house!=='historic';
- $('.breakdown').hidden=save.hidden=copy.hidden=!result;
- talk.hidden=invalid||Boolean(result);
+ $('.breakdown').hidden=$('.price-actions').hidden=!result;
  custom.hidden=Boolean(result);
  clearPDF();
  clearTimeout(reset);$('span',copy).textContent='Копировать';
  snapshot=null;
  if(!result){
+  updateChat(null);
   custom.textContent=invalid?'Проверьте площадь квартиры.':'Для другой высоты нужен индивидуальный расчёт. Уточним объём отделки по чертежам и замерам.';
   return;
  }
@@ -360,6 +387,7 @@ function renderCost(){
  const note='Предварительный расчёт. Точную смету составим по проекту. Не является публичной офертой.';
  const text=['TEVRA  /  Санкт-Петербург','Бюджет ремонта','',...rows.map(([t,v,u])=>t+' — '+v+' ('+u+')'),'',...facts.map(r=>r.join(' — ')),'',exclusions,note].join('\n');
  snapshot={facts,rows,exclusions,note,text,area:size,state};
+ updateChat(snapshot);
 }
 // An optional link lets a user reopen the estimate in a full browser. Settings
 // stay in the URL fragment and aren't submitted to the server.
@@ -376,8 +404,12 @@ function restoreEstimate(){
  return true;
 }
 const linkedEstimate=restoreEstimate();
-form.addEventListener('input',renderCost);
-form.addEventListener('change',renderCost);
+function onCostEdit(){
+ edited=true;
+ renderCost();
+}
+form.addEventListener('input',onCostEdit);
+form.addEventListener('change',onCostEdit);
 form.addEventListener('submit',e=>{e.preventDefault();area.blur()});
 window.addEventListener('pageshow',e=>{if(e.persisted)renderCost()});renderCost();
 if(linkedEstimate)requestAnimationFrame(()=>$('.quote-box').scrollIntoView({block:'center',behavior:'instant'}));

@@ -232,6 +232,7 @@ h1 em{letter-spacing:-.032em}
 .price-actions{display:flex;gap:1.45rem;align-items:center;margin-top:1.85rem;flex-wrap:wrap}
 .price-actions .pill{min-height:3.2rem;font-size:.965rem;padding-inline:1.55rem}
 .price-actions .doclink{font-weight:400;font-size:.955rem}
+.calc-chat{display:flex;width:100%;min-height:3.25rem;margin-top:1.4rem;padding-inline:.75rem;border-color:#f8f6f178}
 #pdf-tools{display:flex;align-items:center;gap:.45rem 1.18rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1rem;scroll-margin-bottom:2rem;border-top:1px solid #ffffff3b}
 #pdf-status{font-size:.9rem;color:#ddd5cb;margin-right:auto}
 #pdf-tools .txt{font-size:.93rem;line-height:1.8}
@@ -266,7 +267,8 @@ h1 em{letter-spacing:-.032em}
 #contact:after{content:"";background:linear-gradient(90deg,rgba(18,13,9,.72) 0%,rgba(24,18,14,.58) 46%,rgba(20,15,12,.1) 85%)}
 #contact h2{font-size:clamp(3.95rem,6.1vw,8rem);margin-block:1.9rem 1.55rem}
 #contact p{max-width:44ch;text-wrap:pretty}
-#contact .pill{margin-top:2rem}
+.contact-action{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.45rem;margin-top:2rem}
+.contact-action span{font-size:.94rem;color:#f5eee4;line-height:1.45;text-wrap:balance}
 footer{padding:3.25rem 0}
 footer .frame{display:flex;align-items:center;gap:1rem;justify-content:space-between}
 footer nav{display:flex;gap:2.55rem}
@@ -284,7 +286,6 @@ dialog[open]:not(#viewer),.in{animation:show .38s var(--timing) both}
 .sheet h2{font-size:clamp(2.75rem,4.1vw,3.9rem);margin-bottom:1.4rem}
 .sheet p{color:var(--sub);text-wrap:pretty}
 .sheet p+p{margin-top:.8rem}
-#talk-panel .soon{color:var(--ink);font-weight:700;margin:1.2rem 0 1.7rem}
 #manual-panel textarea{padding:.75rem;resize:vertical;width:100%;border:1px solid var(--rule);margin-top:1rem;background:transparent}
 .gantt-mobile{margin-top:2rem}
 .mobile-months{display:grid;grid-template-columns:repeat(6,1fr);background:var(--haze);padding:.5rem 0;position:sticky;top:0;z-index:2;text-align:center;font-size:.875rem}
@@ -369,7 +370,7 @@ dialog#menu[open].is-visible{
  .photo:hover .lens,.photo:focus-visible .lens{opacity:1;transform:none}
  #nav a:hover:after,.doclink:hover:after,.see:hover:after{transform:scaleX(1)}
  .circle:not(:disabled):hover,.filled .outline:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
- #viewer .circle:hover,#mast:not(.filled) .outline:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+ #viewer .circle:hover,#mast:not(.filled) .outline:hover,.calc-chat:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
  .pale:hover{background:#e8d9c6;transform:translateY(-2px)}
  .dark:hover{background:#564333}
  .case-choice[aria-pressed=false]:hover{border-color:#e8dccbb0;background:#ffffff0d}
@@ -516,6 +517,8 @@ dialog#menu[open].is-visible{
  #contact{padding-block:6rem}
  #contact h2{font-size:clamp(3rem,11.65vw,4.1rem);margin-block:1.5rem}
  #contact p:not(.overline){font-size:1rem;max-width:23rem}
+ .contact-action{flex-direction:column;align-items:flex-start}
+ .contact-action .pill{max-width:100%;padding-inline:1.15rem}
  #contact>img{object-position:67% 50%}
  #contact:after{background:#1b120ba8}
  footer{padding-block:2.25rem}

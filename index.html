@@ -35,8 +35,8 @@
       window.addEventListener('resize', sizeCover);
     })();
   </script>
-  <link rel="stylesheet" href="atelier.css?v=27">
-  <script type="module" src="atelier.js?v=27"></script>
+  <link rel="stylesheet" href="atelier.css?v=28">
+  <script type="module" src="atelier.js?v=28"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
@@ -61,7 +61,7 @@
    <nav id="nav" aria-label="Главное меню">
     <a href="#works">Работы</a><a href="#projects">Проекты</a><a href="#process">Как работаем</a><a href="#budget">Стоимость</a><a href="#reviews">Отзывы</a>
    </nav>
-   <div class="end"><button class="pill outline header-cta" data-discuss>Обсудить проект</button>
+   <div class="end"><a class="pill outline header-cta" data-discuss href="#contact" target="_blank" rel="noopener noreferrer" title="Написать Александру в WhatsApp">Обсудить проект</a>
     <button class="burger" aria-controls="menu" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
    </div>
  </div>
@@ -80,7 +80,7 @@
   <a href="#budget"><span aria-hidden="true">04</span>Стоимость ремонта<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
   <a href="#reviews"><span aria-hidden="true">05</span>Отзывы клиентов<svg aria-hidden="true"><use href="#nav-arrow"/></svg></a>
  </nav>
- <button class="pill pale" data-discuss>Обсудить проект</button>
+ <a class="pill pale" data-discuss href="#contact" target="_blank" rel="noopener noreferrer" title="Написать Александру в WhatsApp">Обсудить проект</a>
 </dialog>
 <main id="main">
  <section id="cover" aria-label="TEVRA, Санкт-Петербург">
@@ -220,12 +220,17 @@
       <p class="custom-estimate" hidden></p>
      </div>
      <p class="exclusions">Чистовые материалы, вентиляцию, кондиционирование и умный дом считаем отдельно. <span id="old-house" hidden>Замена и усиление перекрытий требуют обследования и в расчёт не входят. </span>Точную смету составим по проекту.</p>
-     <div class="price-actions"><a class="pill pale" id="save" role="button" href="#budget" download title="Скачать расчёт в PDF">Сохранить PDF</a><button type="button" id="copy" class="doclink"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Копировать</span></button><button class="pill pale" type="button" id="custom-discuss" data-discuss hidden>Обсудить проект</button></div>
+     <div class="price-actions">
+      <a class="pill pale" id="save" role="button" href="#budget" download title="Скачать расчёт в PDF">Сохранить PDF</a>
+      <button type="button" id="copy" class="doclink"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Копировать</span></button>
+     </div>
      <div id="pdf-tools" hidden>
       <span role="status" id="pdf-status"></span>
       <a class="txt" id="pdf-open">Открыть PDF</a>
       <button class="txt" id="pdf-help" aria-haspopup="dialog">Как сохранить?</button>
      </div>
+     <a class="pill outline calc-chat" data-discuss href="#contact" target="_blank" rel="noopener noreferrer">Обсудить проект в WhatsApp</a>
+     <a class="pill outline calc-chat" id="estimate-chat" target="_blank" rel="noopener noreferrer" hidden>Обсудить расчёт в WhatsApp</a>
     </div>
    </div>
    <p class="smallprint">Расчёт ориентировочный и не является публичной офертой.</p>
@@ -246,7 +251,10 @@
     <div class="overline">Санкт-Петербург</div>
     <h2>Смета <em>по проекту</em></h2>
     <p>Пришлите рабочие чертежи и расскажите о состоянии квартиры. Уточним состав работ и назовём срок подготовки сметы.</p>
-    <button class="pill pale" data-discuss>Обсудить проект</button>
+    <div class="contact-action">
+     <a class="pill pale" data-discuss href="https://wa.me/79818834619" target="_blank" rel="noopener noreferrer">Обсудить проект в WhatsApp</a>
+     <span>Александр - руководитель компании TEVRA</span>
+    </div>
   </div>
  </section>
 </main>
@@ -259,11 +267,6 @@
  <div class="sheet-inner">
   <button class="icon" data-close aria-label="Закрыть окно"><svg><use href="#close"/></svg></button>
   <h2 id="sheet-name"></h2>
-  <div id="talk-panel" hidden>
-   <p>Подготовьте планировку или дизайн-проект. Укажите площадь, тип дома и желаемую дату начала ремонта.</p>
-   <p class="soon">Контакты TEVRA скоро появятся здесь.</p>
-   <a class="pill dark" href="#budget">Рассчитать стоимость</a>
-  </div>
   <div id="demo-panel" hidden>
    <p data-prop="new">Снимаем предусмотренные проектом элементы отделки и оборудование от застройщика. Вывозим строительный мусор.</p>
    <p data-prop="secondary">Разбираем старую отделку, ненесущие перегородки, сантехнику и внутриквартирные сети по проекту. Вывозим строительный мусор. Общедомовые сети в расчёт не входят.</p>
