@@ -229,9 +229,8 @@ h1 em{letter-spacing:-.032em}
 .breakdown small{display:block;font-size:1.2rem;font-size:clamp(1.125rem,5.25cqw * var(--budget-scale,1),1.375rem);line-height:1.35;letter-spacing:-.012em;white-space:nowrap;color:#efd9be}
 .exclusions,.custom-estimate{margin-top:1.4rem;font-size:.91rem;line-height:1.54;color:#ddd5cb;text-wrap:pretty}
 .custom-estimate{margin-top:0;font-size:1.14rem;color:var(--paper)}
-.price-actions{display:flex;gap:1.45rem;align-items:center;margin-top:1.85rem;flex-wrap:wrap}
+.price-actions{display:flex;margin-top:1.85rem}
 .price-actions .pill{min-height:3.2rem;font-size:.965rem;padding-inline:1.55rem}
-.price-actions .doclink{font-weight:400;font-size:.955rem}
 .calc-chat{display:flex;width:100%;min-height:3.25rem;margin-top:1.4rem;padding-inline:.75rem;border-color:#f8f6f178}
 #pdf-tools{display:flex;align-items:center;gap:.45rem 1.18rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1rem;scroll-margin-bottom:2rem;border-top:1px solid #ffffff3b}
 #pdf-status{font-size:.9rem;color:#ddd5cb;margin-right:auto}
@@ -286,7 +285,6 @@ dialog[open]:not(#viewer),.in{animation:show .38s var(--timing) both}
 .sheet h2{font-size:clamp(2.75rem,4.1vw,3.9rem);margin-bottom:1.4rem}
 .sheet p{color:var(--sub);text-wrap:pretty}
 .sheet p+p{margin-top:.8rem}
-#manual-panel textarea{padding:.75rem;resize:vertical;width:100%;border:1px solid var(--rule);margin-top:1rem;background:transparent}
 .gantt-mobile{margin-top:2rem}
 .mobile-months{display:grid;grid-template-columns:repeat(6,1fr);background:var(--haze);padding:.5rem 0;position:sticky;top:0;z-index:2;text-align:center;font-size:.875rem}
 .mobile-stage{display:flex;gap:.25rem .75rem;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:.975rem;padding-block:1rem}
@@ -387,7 +385,6 @@ dialog#menu[open].is-visible{
  .case-layout{gap:0 4.7%;grid-template-columns:1.13fr 1fr}
  .process-layout{column-gap:6%}
  .calc{gap:4%}
- .price-actions{gap:1rem}
  .price-actions .pill{padding-inline:1.1rem}
  .quote-box{padding:2.1rem}
  .extras label span{gap:.55rem;font-size:.95rem}
@@ -412,7 +409,6 @@ dialog#menu[open].is-visible{
  .paper-stage img{width:65%}
  .calc{grid-template-columns:1fr;gap:2.4rem}
  .quote-box{padding:2.5rem}
- .price-actions{gap:2rem}
  .testimony{gap:1rem}
  #quotes{width:100%}
 }
@@ -497,9 +493,7 @@ dialog#menu[open].is-visible{
  .quote-box{padding:2.1rem var(--gutter) 2.45rem;margin-inline:calc(-1 * var(--gutter))}
  .breakdown p{font-size:1rem}
  .breakdown>div+div{margin-top:1.25rem;padding-top:1.25rem}
- .price-actions{gap:1rem}
  .price-actions .pill{padding-inline:1.15rem;font-size:.93rem}
- .price-actions .doclink{font-size:.92rem;gap:.35rem}
  #pdf-tools{gap:.65rem 1.2rem}
  #pdf-status{width:100%}
  .smallprint{line-height:1.5;font-size:.81rem}
@@ -552,8 +546,7 @@ dialog#menu[open].is-visible{
  .light-switch button{min-width:4.9rem;padding-inline:.35rem}
  #people{gap:.75rem}
  #people button{font-size:.82rem}
- .price-actions{gap:.91rem}
- .price-actions .pill,.price-actions .doclink{font-size:.83rem}
+ .price-actions .pill{font-size:.83rem}
  .picks label span{font-size:.78rem}
  .field-row label,#cost legend{font-size:.82rem}
  .picks{gap:.24rem}

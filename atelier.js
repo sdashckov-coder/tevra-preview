@@ -306,15 +306,15 @@ $$('[data-quote]').forEach(b=>b.addEventListener('click',()=>showQuote(quote+Num
 enableSwipe(quotes,dir=>showQuote(quote+dir));showQuote(0);
 
 
-// One snapshot for the card, PDF, clipboard and explicit estimate enquiry.
-const form=$('#cost'),area=$('#area'),save=$('#save'),copy=$('#copy');
+// One snapshot for the card, PDF and explicit estimate enquiry.
+const form=$('#cost'),area=$('#area'),save=$('#save');
 const custom=$('.custom-estimate'),error=$('#area-error');
 const projectChat=$('#budget [data-discuss]'),estimateChat=$('#estimate-chat');
 const properties={new:'Новостройка',secondary:'Вторичка',historic:'Старый фонд'};
 const heights={standard:'2,6–2,9 м',high:'3–3,3 м'};
 const pdfTools=$('#pdf-tools'),pdfStatus=$('#pdf-status'),printable=$('#printed-estimate');
 const pdfOpen=$('#pdf-open'),pdfView=$('#pdf-view'),pdfLink=$('#pdf-link'),pdfUrl=$('#pdf-url');
-let snapshot=null,reset,documentFile=null;
+let snapshot=null,documentFile=null;
 function clearPDF(){
  if(documentFile)URL.revokeObjectURL(documentFile.url);
  documentFile=null;
@@ -361,7 +361,6 @@ function renderCost(){
  $('.breakdown').hidden=$('.price-actions').hidden=!result;
  custom.hidden=Boolean(result);
  clearPDF();
- clearTimeout(reset);$('span',copy).textContent='Копировать';
  snapshot=null;
  if(!result){
   updateChat(null);
@@ -413,19 +412,6 @@ form.addEventListener('change',onCostEdit);
 form.addEventListener('submit',e=>{e.preventDefault();area.blur()});
 window.addEventListener('pageshow',e=>{if(e.persisted)renderCost()});renderCost();
 if(linkedEstimate)requestAnimationFrame(()=>$('.quote-box').scrollIntoView({block:'center',behavior:'instant'}));
-copy.addEventListener('click',async()=>{
- if(!snapshot)return;
- const data=snapshot;
- try{
-   await navigator.clipboard.writeText(data.text);
-   $('span',copy).textContent='Скопировано';
-   reset=setTimeout(()=>$('span',copy).textContent='Копировать',2600);
- }catch{
-   panel('manual','Ваш расчёт');
-   const field=$('#manual-panel textarea');
-   field.value=data.text;field.focus();field.select();
- }
-});
 function preparePDF(){
  if(documentFile)return documentFile;
  const {pdf,preview}=makeSheet(snapshot);
