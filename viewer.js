@@ -80,13 +80,16 @@ async function goTo(index,direction){
   targetIndex=next;
   const id=++requestId;
   if(next===selected)return;
-  if(reducedMotion.matches){clearTransition();display(next);return}
+  if(reducedMotion.matches||typeof img.animate!=='function'){clearTransition();display(next);return}
   const candidate=new Image();
   candidate.src=links[next].src;
   try { await candidate.decode() } catch {}
   if(id!==requestId||!viewer.open)return;
+  if(reducedMotion.matches){clearTransition();display(next);return}
   const dir=direction??(next>selected?1:-1);
   clearTransition();
+  const shift=Math.min(42,Math.max(20,Math.round(view.clientWidth*.055)));
+  const duration=390, easing='cubic-bezier(.22,.72,.28,1)';
   if(img.naturalWidth&&zoom===1){
     outgoingFrame=img.cloneNode();
     outgoingFrame.alt='';
@@ -97,17 +100,17 @@ async function goTo(index,direction){
     const oldFrame=outgoingFrame;
     oldFrame.animate([
       {opacity:1,transform:'translateX(0)'},
-      {opacity:0,transform:`translateX(${-dir*16}px)`}
-    ],{duration:320,easing:'ease-in-out'}).onfinish=()=>{
+      {opacity:0,transform:`translateX(${-dir*shift*.65}px)`}
+    ],{duration,easing}).onfinish=()=>{
       oldFrame.remove();
       if(outgoingFrame===oldFrame)outgoingFrame=undefined;
     };
   }
   display(next,true);
   incomingAnimation=img.animate([
-    {opacity:0,transform:`translateX(${dir*24}px)`},
+    {opacity:0,transform:`translateX(${dir*shift}px)`},
     {opacity:1,transform:'translateX(0)'}
-  ],{duration:340,easing:'cubic-bezier(.22,.7,.25,1)'});
+  ],{duration,easing});
 }
 function stepBy(dir){void goTo(targetIndex+dir,dir)}
 export function openGallery(items,index=0) {

@@ -1,4 +1,4 @@
-import {openGallery} from './viewer.js?v=23';
+import {openGallery} from './viewer.js?v=30';
 import {estimateBreakdown} from './calculator-model.js';
 import {makeSheet} from './estimate.js?v=5';
 
@@ -250,6 +250,26 @@ function addPreviews(step,titles){
     expanded.append(item);
   });
   $('span',link).textContent+=' · '+images.length;
+
+  // A brief visual hint, not a scroll: the row stays exactly where the user left it.
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let hint=[];
+  const cancelHint=()=>{hint.forEach(animation=>animation.cancel());hint=[];};
+  step.addEventListener('toggle',()=>{
+    cancelHint();
+    if(!step.open||reduced.matches||!expanded.firstElementChild?.animate)return;
+    const available=expanded.scrollWidth-expanded.clientWidth;
+    if(available<8||Math.abs(expanded.scrollLeft)>2)return;
+    const distance=Math.min(24,available);
+    hint=[...expanded.children].map(card=>card.animate([
+      {transform:'translateX(0)'},
+      {transform:`translateX(-${distance}px)`,offset:.47},
+      {transform:'translateX(0)'}
+    ],{duration:680,easing:'ease-in-out'}));
+  });
+  for(const event of ['pointerdown','touchstart','wheel','keydown']){
+    expanded.addEventListener(event,cancelHint,{passive:true});
+  }
 }
 addPreviews($('#engineering'),['Разводка','Инсталляция','Гидро\u00adизоляция','Коллектор в нише','Постирочная','Защита оборудования']);
 addPreviews($('#quality'),['Угломер','Правило','Боковой свет','Плоскость обшивки','Рёбра короба','Скрытый плинтус','Облицовка выступа','Угол плитки','Защита двери снаружи','Защита двери изнутри','Укрывка пола и окон','Откос под лампой','Контурная подсветка','Фреска']);
