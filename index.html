@@ -186,7 +186,22 @@
   <style>
     @media (max-width:740px) {
       #cover .intro-links .see, #cover .scene-note { display: none; }
-      #cover .scene { justify-content: flex-end; }
+      #cover { grid-template-rows: 1fr; }
+      #cover .intro { padding-bottom: max(2.4rem, env(safe-area-inset-bottom)); }
+      #cover .intro-links { justify-content: space-between; gap: .75rem; }
+      #cover .intro-links .pill { flex: 0 0 auto; white-space: nowrap; }
+      #cover .scene { width: auto; margin: 0; min-height: 0; padding: 0; justify-content: flex-end; flex: 0 0 auto; }
+      #cover .light-switch { min-height: 3.22rem; }
+      #cover .light-switch button { min-width: 0; padding-inline: .62rem; }
+    }
+    @media (max-width:374px) {
+      #cover .intro-links { gap: .55rem; }
+      #cover .light-switch button { padding-inline: .4rem; }
+    }
+    @media (max-width:340px) {
+      #cover .intro-links { flex-direction: column; align-items: center; gap: .8rem; }
+      #cover .intro-links .pill { width: 100%; }
+      #cover .scene { justify-content: center; }
     }
   </style>
   <script type="module" src="atelier.js?v=34"></script>
@@ -248,13 +263,13 @@
    <div class="intro-links">
     <a class="pill pale" href="#budget">Рассчитать стоимость</a>
     <a class="see" href="#works"><svg aria-hidden="true"><use href="#squares"/></svg>Смотреть работы</a>
-   </div>
-  </div>
-  <div class="frame scene">
-   <span class="scene-note">Визуализация интерьера</span>
-   <div class="light-switch" role="group" aria-label="Освещение гостиной">
+    <div class="frame scene">
+     <span class="scene-note">Визуализация интерьера</span>
+     <div class="light-switch" role="group" aria-label="Освещение гостиной">
      <button type="button" aria-pressed="true" data-light="day"><svg aria-hidden="true"><use href="#sun"/></svg>День</button>
      <button type="button" aria-pressed="false" data-light="night"><svg aria-hidden="true"><use href="#moon"/></svg>Вечер</button>
+     </div>
+    </div>
    </div>
   </div>
  </section>
