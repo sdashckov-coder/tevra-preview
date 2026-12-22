@@ -191,8 +191,11 @@
       #cover .intro-links { justify-content: space-between; gap: .75rem; }
       #cover .intro-links .pill { flex: 0 0 auto; white-space: nowrap; }
       #cover .scene { width: auto; margin: 0; min-height: 0; padding: 0; justify-content: flex-end; flex: 0 0 auto; }
-      #cover .light-switch { min-height: 3.22rem; }
-      #cover .light-switch button { min-width: 0; padding-inline: .62rem; }
+      #cover .hero-copy { color: #f3e8d5b8; }
+      #cover .light-switch { min-height: 3.22rem; border-color: #e8dcc04d; background: #1f19144d; }
+      #cover .light-switch:before { background: #e8d8c438; }
+      #cover .light-switch button { min-width: 0; padding-inline: .62rem; color: #e8dcc0b8; }
+      #cover .light-switch button[aria-pressed="true"] { color: #f3e8d5; }
     }
     @media (max-width:374px) {
       #cover .intro-links { gap: .55rem; }
